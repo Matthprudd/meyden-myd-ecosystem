@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MEYDEN OS — MYD Economy Connected Prototype</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--orange:#ff6a00;--red:#ff2b2b;--green:#00ff88;--cyan:#55d6ff;--purple:#a855f7;--gold:#ffd166;--dark:#050505;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 12% 6%,rgba(255,106,0,.28),transparent 30%),radial-gradient(circle at 86% 12%,rgba(168,85,247,.22),transparent 28%),linear-gradient(180deg,#050505,#121212 52%,#020202);color:#fff;font-family:Arial,Helvetica,sans-serif}.hidden{display:none!important}.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 20px 70px rgba(0,0,0,.45)}.btn{border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,106,0,.22),rgba(255,255,255,.05));padding:.75rem 1rem;border-radius:1rem;font-weight:900;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:var(--orange);box-shadow:0 0 28px rgba(255,106,0,.25)}.btn2{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);padding:.6rem .85rem;border-radius:.85rem;font-weight:800}.pill{border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.28);border-radius:999px;padding:.35rem .7rem;font-size:.75rem;font-weight:900}.metric{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);border-radius:1.25rem;padding:1rem}.tab.active{background:linear-gradient(135deg,var(--orange),#8b1a00);border-color:rgba(255,255,255,.35)}.monitor-card{border:1px solid rgba(255,255,255,.13);border-radius:1.25rem;background:rgba(0,0,0,.25);padding:1rem}.progress{height:8px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--gold))}.log{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem}.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:50;padding:1rem}.poster{background:radial-gradient(circle at 25% 15%,rgba(255,106,0,.45),transparent 35%),linear-gradient(135deg,#160500,#080808 60%,#1b0000);border:1px solid rgba(255,106,0,.35)} input,select,textarea{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14);border-radius:.9rem;padding:.75rem;color:white;width:100%} input::placeholder,textarea::placeholder{color:#aaa}.toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:#111;border:1px solid var(--orange);padding:.8rem 1rem;border-radius:1rem;z-index:60;box-shadow:0 0 30px rgba(255,106,0,.2)}
+</style>
+</head>
+<body>
+<div id="login" class="min-h-screen flex items-center justify-center p-4">
+  <div class="glass max-w-5xl w-full rounded-[2rem] overflow-hidden grid md:grid-cols-2">
+    <div class="poster p-8 md:p-10 flex flex-col justify-between min-h-[520px]">
+      <div>
+        <div class="pill inline-block mb-4">MEYDEN OS · ACCÈS ABONNÉ</div>
+        <h1 class="text-4xl md:text-6xl font-black leading-none">MYD<br/>ECONOMY</h1>
+        <p class="mt-5 text-white/75 text-lg">Meyden Monitor, MYD, Tuned On, abonnements, marketplace, billetterie, incubateur et livestream dans un seul système logique.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="metric"><b>1$</b><br/><span class="text-xs text-white/60">= 1 MYD achat</span></div>
+        <div class="metric"><b>1 MYD</b><br/><span class="text-xs text-white/60">= 1$ magasin</span></div>
+        <div class="metric"><b>4 MYD</b><br/><span class="text-xs text-white/60">= 1$ retrait</span></div>
+      </div>
+    </div>
+    <div class="p-8 md:p-10">
+      <h2 class="text-2xl font-black">Connexion prototype</h2>
+      <p class="text-white/60 mt-2">Choisis un type d’abonnement pour activer le wallet MYD.</p>
+      <div class="mt-6 space-y-3">
+        <input id="name" placeholder="Nom créateur / public" value="Matthieu Prudhomme" />
+        <select id="plan">
+          <option value="public">Public — 1.99$/mois</option>
+          <option value="creator" selected>Créateur — 14.99$/mois</option>
+          <option value="pro">Créateur Pro — 65.99$/mois</option>
+        </select>
+        <button class="btn w-full" onclick="login()">Activer l’écosystème MYD</button>
+      </div>
+      <div class="mt-6 p-4 rounded-2xl bg-black/30 border border-white/10 text-sm text-white/65">
+        Règle centrale : les MYD sont accessibles seulement après abonnement payé. Les récompenses sont générées par contenu, engagement réel et actions vérifiées.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="hidden min-h-screen">
+  <header class="sticky top-0 z-40 glass border-x-0 border-t-0 rounded-none">
+    <div class="max-w-7xl mx-auto p-4 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+      <div>
+        <div class="text-xs text-orange-300 font-black tracking-widest">MEYDEN OS · CONNECTED ECONOMY</div>
+        <h1 class="text-2xl font-black">Tableau de bord MYD</h1>
+      </div>
+      <div class="flex flex-wrap gap-2 items-center">
+        <span class="pill" id="userPill">Utilisateur</span>
+        <span class="pill text-orange-200">MYD: <b id="mydTop">0</b></span>
+        <span class="pill text-green-200">Bonus: <b id="bonusTop">0</b></span>
+        <button class="btn2" onclick="openMenu()">☰ Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-4 grid lg:grid-cols-[280px_1fr] gap-4">
+    <aside id="side" class="glass rounded-3xl p-4 h-fit lg:sticky lg:top-24">
+      <div class="flex justify-between items-center mb-3"><b>Modules</b><button class="lg:hidden btn2" onclick="closeMenu()">Fermer</button></div>
+      <nav class="grid gap-2">
+        <button class="tab btn2 active" onclick="show('dashboard',this)">Vue globale</button>
+        <button class="tab btn2" onclick="show('monitor',this)">Meyden Monitor</button>
+        <button class="tab btn2" onclick="show('myd',this)">Wallet MYD</button>
+        <button class="tab btn2" onclick="show('tuned',this)">Tuned On</button>
+        <button class="tab btn2" onclick="show('subs',this)">Abonnements</button>
+        <button class="tab btn2" onclick="show('market',this)">Marketplace</button>
+        <button class="tab btn2" onclick="show('tickets',this)">Billetterie</button>
+        <button class="tab btn2" onclick="show('incubator',this)">Incubateur</button>
+        <button class="tab btn2" onclick="show('live',this)">Livestream</button>
+        <button class="tab btn2" onclick="show('admin',this)">Mode Fondateur</button>
+      </nav>
+    </aside>
+
+    <section class="space-y-4">
+      <div id="dashboard" class="page space-y-4">
+        <div class="grid md:grid-cols-4 gap-4">
+          <div class="metric"><div class="text-white/55 text-sm">Wallet utilisable</div><div class="text-3xl font-black"><span id="mydDash">0</span> MYD</div></div>
+          <div class="metric"><div class="text-white/55 text-sm">Récompenses internes</div><div class="text-3xl font-black"><span id="bonusDash">0</span></div></div>
+          <div class="metric"><div class="text-white/55 text-sm">Valeur magasin</div><div class="text-3xl font-black"><span id="storeValue">0</span>$</div></div>
+          <div class="metric"><div class="text-white/55 text-sm">Valeur retrait</div><div class="text-3xl font-black"><span id="cashValue">0</span>$</div></div>
+        </div>
+        <div class="glass rounded-3xl p-5">
+          <h2 class="text-xl font-black">Architecture parfaite du système</h2>
+          <div class="grid md:grid-cols-3 gap-3 mt-4">
+            <div class="monitor-card"><b>1. Abonnement</b><p class="text-white/60 text-sm mt-2">Débloque wallet MYD, upload, marketplace, tuned on, live et récompenses.</p></div>
+            <div class="monitor-card"><b>2. Contenu</b><p class="text-white/60 text-sm mt-2">L’utilisateur téléverse. Le Monitor mesure watchtime, qualité et engagement.</p></div>
+            <div class="monitor-card"><b>3. Récompense</b><p class="text-white/60 text-sm mt-2">Les MYD sont générés seulement si l’action crée une vraie valeur.</p></div>
+            <div class="monitor-card"><b>4. Circulation</b><p class="text-white/60 text-sm mt-2">MYD dépensés en billets, merch, boosts, services, incubation.</p></div>
+            <div class="monitor-card"><b>5. Rétention</b><p class="text-white/60 text-sm mt-2">1 MYD = 1$ dans Meyden, mais 4 MYD = 1$ au retrait.</p></div>
+            <div class="monitor-card"><b>6. Protection</b><p class="text-white/60 text-sm mt-2">Bonus non retirables, seuils, logs, anti-abus et validation fondateur.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="monitor" class="page hidden space-y-4">
+        <div class="glass rounded-3xl p-5"><h2 class="text-xl font-black">Meyden Monitor</h2><p class="text-white/60">Téléverse un contenu. Le simulateur calcule son potentiel MYD.</p>
+          <div class="grid md:grid-cols-3 gap-3 mt-4"><input id="contentTitle" placeholder="Titre du contenu" value="Clip officiel Meyden"/><select id="quality"><option value="1">Qualité standard</option><option value="2" selected>Qualité forte</option><option value="3">Qualité prestige</option></select><button class="btn" onclick="uploadContent()">Téléverser + analyser</button></div>
+        </div>
+        <div id="contentList" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div id="myd" class="page hidden space-y-4">
+        <div class="glass rounded-3xl p-5"><h2 class="text-xl font-black">Wallet MYD</h2><p class="text-white/60">Achat, dépense, retrait et conversion protégée.</p>
+          <div class="grid md:grid-cols-4 gap-3 mt-4"><input id="buyAmount" type="number" value="25"/><button class="btn" onclick="buyMYD()">Acheter MYD</button><input id="withdrawAmount" type="number" value="40"/><button class="btn2" onclick="withdrawMYD()">Retrait CAD</button></div>
+          <div class="mt-4 grid md:grid-cols-3 gap-3 text-sm"><div class="metric">Achat : <b>1 CAD = 1 MYD</b></div><div class="metric">Magasin : <b>1 MYD = 1 CAD</b></div><div class="metric">Retrait : <b>4 MYD = 1 CAD</b></div></div>
+        </div>
+      </div>
+
+      <div id="tuned" class="page hidden space-y-4">
+        <div class="glass rounded-3xl p-5"><h2 class="text-xl font-black">Tuned On</h2><p class="text-white/60">Signal public qui confirme qu’un contenu crée une vraie réaction humaine.</p><button class="btn mt-4" onclick="tunedOn()">Activer Tuned On + récompense</button></div>
+      </div>
+
+      <div id="subs" class="page hidden space-y-4"><div class="grid md:grid-cols-3 gap-4" id="plans"></div></div>
+
+      <div id="market" class="page hidden space-y-4">
+        <div class="glass rounded-3xl p-5"><h2 class="text-xl font-black">Marketplace Meyden</h2><p class="text-white/60">Les MYD valent leur pleine valeur ici.</p></div><div class="grid md:grid-cols-3 gap-4" id="shop"></div>
+      </div>
+
+      <div id="tickets" class="page hidden space-y-4"><div class="glass rounded-3xl p-5"><h2 class="text-xl font-black">Billetterie</h2><p class="text-white/60">Achat de billets avec MYD + cashback bonus.</p></div><div class="grid md:grid-cols-2 gap-4" id="ticketList"></div></div>
+
+      <div id="incubator" class="page hidden space-y-4"><div class="glass rounded-3xl p-5"><h2 class="text-xl font-black">Incubateur Meyden</h2><p class="text-white/60">Les créateurs abonnés peuvent payer certains services avec MYD.</p></div><div class="grid md:grid-cols-3 gap-4" id="incList"></div></div>
+
+      <div id="live" class="page hidden space-y-4">
+        <div class="glass rounded-3xl p-5"><h2 class="text-xl font-black">Livestream</h2><p class="text-white/60">Le live génère des MYD par présence vérifiée et actions publiques.</p><div class="grid md:grid-cols-3 gap-3 mt-4"><button class="btn" onclick="startLive()">Démarrer live</button><button class="btn2" onclick="watchLive()">Simuler spectateur 10 min</button><button class="btn2" onclick="liveTip()">Tip 5 MYD à l’artiste</button></div></div>
+      </div>
+
+      <div id="admin" class="page hidden space-y-4">
+        <div class="glass rounded-3xl p-5"><h2 class="text-xl font-black">Mode Fondateur</h2><p class="text-white/60">Vue de contrôle : économie, logs, risques et validation.</p><button class="btn mt-4" onclick="audit()">Lancer audit anti-abus</button></div>
+        <div class="glass rounded-3xl p-5"><h3 class="font-black mb-3">Flux d’activité live</h3><div id="logs" class="space-y-2 log max-h-[360px] overflow-auto"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+const state={user:'',plan:'creator',myd:0,bonus:0,contents:[],logs:[],live:false};
+const prices={public:1.99,creator:14.99,pro:65.99};
+function $(id){return document.getElementById(id)}
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2200)}
+function log(t){const stamp=new Date().toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit',second:'2-digit'});state.logs.unshift(`[${stamp}] ${t}`);renderLogs()}
+function update(){['mydTop','mydDash'].forEach(id=>$(id).textContent=state.myd.toFixed(0));['bonusTop','bonusDash'].forEach(id=>$(id).textContent=state.bonus.toFixed(0));$('storeValue').textContent=(state.myd+state.bonus).toFixed(0);$('cashValue').textContent=(state.myd/4).toFixed(2);$('userPill').textContent=`${state.user} · ${state.plan.toUpperCase()}`}
+function login(){state.user=$('name').value||'Utilisateur Meyden';state.plan=$('plan').value;state.myd=10;state.bonus=5;$('login').classList.add('hidden');$('app').classList.remove('hidden');seed();update();log(`Abonnement ${state.plan} activé. Wallet MYD débloqué.`);toast('Écosystème MYD activé')}
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');closeMenu(false)}
+function openMenu(){$('side').classList.remove('hidden')} function closeMenu(hide=true){if(innerWidth<1024&&hide)$('side').classList.add('hidden')}
+function addMYD(a,reason){state.myd+=a;log(`+${a} MYD · ${reason}`);update()} function addBonus(a,reason){state.bonus+=a;log(`+${a} BONUS · ${reason}`);update()}
+function spend(cost,label){if(state.myd+state.bonus<cost){toast('Solde insuffisant');log(`Achat refusé : ${label}`);return false}let left=cost;if(state.bonus>=left){state.bonus-=left;left=0}else{left-=state.bonus;state.bonus=0;state.myd-=left}log(`-${cost} MYD · ${label}`);update();toast('Transaction acceptée');return true}
+function buyMYD(){const a=Number($('buyAmount').value)||0;if(a<=0)return;state.myd+=a;log(`Achat de ${a} MYD pour ${a}$ CAD`);update();toast(`${a} MYD ajoutés`)}
+function withdrawMYD(){const a=Number($('withdrawAmount').value)||0;if(a<=0)return;if(state.myd<a){toast('Retrait impossible : MYD achetés insuffisants');return}state.myd-=a;log(`Retrait demandé : ${a} MYD = ${(a/4).toFixed(2)}$ CAD`);update();toast(`Retrait simulé : ${(a/4).toFixed(2)}$ CAD`)}
+function uploadContent(){const title=$('contentTitle').value||'Contenu sans titre';const q=Number($('quality').value);const watch=Math.floor(40+Math.random()*60);const tuned=Math.floor(5+Math.random()*35);const score=Math.min(100,Math.floor((watch*.65)+(tuned*.75)+(q*12)));const reward=Math.max(2,Math.floor(score/12*q));const c={title,q,watch,tuned,score,reward};state.contents.unshift(c);addMYD(reward,`Contenu validé par Monitor : ${title}`);renderContents();toast('Contenu analysé')}
+function renderContents(){$('contentList').innerHTML=state.contents.map(c=>`<div class="monitor-card"><div class="flex justify-between gap-2"><b>${c.title}</b><span class="pill">Score ${c.score}</span></div><p class="text-white/60 text-sm mt-2">Watchtime ${c.watch}% · Tuned On ${c.tuned} · Qualité x${c.q}</p><div class="progress mt-3"><span style="width:${c.score}%"></span></div><button class="btn2 mt-3" onclick="boostContent('${c.title.replace(/'/g,'')}')">Booster 10 MYD</button></div>`).join('')}
+function boostContent(t){if(spend(10,`Boost Monitor : ${t}`))addBonus(2,'Cashback boost contenu')}
+function tunedOn(){addBonus(3,'Tuned On humain vérifié');toast('Signal Tuned On ajouté')}
+function startLive(){state.live=true;log('Livestream démarré');toast('Live en cours')}
+function watchLive(){if(!state.live){toast('Démarre le live avant');return}addBonus(2,'Présence live 10 min vérifiée')}
+function liveTip(){if(spend(5,'Tip livestream artiste'))addBonus(1,'Participation live')}
+function audit(){const risk=state.contents.length>5?'Surveiller volume upload':'Normal';log(`Audit anti-abus terminé · risque : ${risk} · bonus non retirables confirmés`);toast('Audit terminé')}
+function renderLogs(){$('logs').innerHTML=state.logs.map(l=>`<div class="p-2 rounded-xl bg-black/35 border border-white/10">${l}</div>`).join('')}
+function seed(){
+$('plans').innerHTML=[['Public',1.99,'Accès contenu + Tuned On + wallet public'],['Créateur',14.99,'Upload hebdo + récompenses MYD + Monitor'],['Créateur Pro',65.99,'Upload quotidien + outils pro + priorité']].map(p=>`<div class="monitor-card"><h3 class="text-xl font-black">${p[0]}</h3><div class="text-3xl font-black text-orange-300 mt-2">${p[1]}$</div><p class="text-white/60 mt-2">${p[2]}</p><button class="btn mt-4" onclick="log('Plan consulté : ${p[0]}');toast('Plan sélectionné')">Sélectionner</button></div>`).join('');
+$('shop').innerHTML=[['T-shirt Meyden',35],['Boost visibilité',25],['Design affiche cinéma',75],['Service web express',120],['Patch officiel',12],['Master social kit',60]].map(i=>`<div class="monitor-card"><h3 class="font-black">${i[0]}</h3><p class="text-white/60 mt-2">${i[1]} MYD · valeur magasin ${i[1]}$</p><button class="btn mt-3" onclick="spend(${i[1]},'Marketplace : ${i[0]}')">Acheter</button></div>`).join('');
+$('ticketList').innerHTML=[['Meyden Metal',22],['Prestige Event',45]].map(i=>`<div class="monitor-card"><h3 class="text-xl font-black">${i[0]}</h3><p class="text-white/60 mt-2">Billet ${i[1]} MYD. Cashback 2 BONUS.</p><button class="btn mt-3" onclick="if(spend(${i[1]},'Billet : ${i[0]}'))addBonus(2,'Cashback billetterie')">Acheter billet</button></div>`).join('');
+$('incList').innerHTML=[['Niveau 1 Structuration',100],['Niveau 2 Déploiement',250],['Consultation stratégique',80]].map(i=>`<div class="monitor-card"><h3 class="font-black">${i[0]}</h3><p class="text-white/60 mt-2">${i[1]} MYD applicables aux services Meyden.</p><button class="btn mt-3" onclick="spend(${i[1]},'Incubateur : ${i[0]}')">Payer avec MYD</button></div>`).join('');
+}
+seed();
+</script>
+</body>
+</html>
